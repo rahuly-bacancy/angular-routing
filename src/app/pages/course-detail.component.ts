@@ -1,6 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { COURSES } from '../data/course-data';
-import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-course-detail',
@@ -14,36 +13,26 @@ import { ActivatedRoute } from '@angular/router';
       </p>
     </section>
 
-    @if (this.selecteCourse) {
       <section class="card detail-card">
         <div class="detail-header">
-          <h3>{{ this.selecteCourse.name }}</h3>
-          <span class="badge">{{ this.selecteCourse.level }}</span>
+          <h3>Name</h3>
+          <span class="badge">Level</span>
         </div>
-        <p class="section-text">{{ this.selecteCourse.summary }}</p>
+        <p class="section-text">Summary</p>
         <dl class="meta">
           <div>
             <dt>Course id</dt>
-            <dd>{{ this.selecteCourse.id }}</dd>
+            <dd>ID</dd>
           </div>
           <div>
             <dt>Lessons</dt>
-            <dd>{{ this.selecteCourse.lessons }}</dd>
+            <dd>Lessons number</dd>
           </div>
         </dl>
         <p class="hint-text">
           <a class="inline-link" href="#courses">Back to courses list</a>
         </p>
       </section>
-    } @else {
-      <section class="card empty-state">
-        <h3 class="empty-title">No course selected</h3>
-        <p class="section-text">
-          Pick a course above and use <strong>View details</strong> to populate this area.
-        </p>
-        <a class="secondary-button" href="#courses">Go to courses</a>
-      </section>
-    }
   `,
   styles: `
     .detail-card h3 {
@@ -112,11 +101,4 @@ import { ActivatedRoute } from '@angular/router';
   `
 })
 export class CourseDetailComponent {
-  private route = inject(ActivatedRoute);
-  public selecteCourse:any
-  // ✅ Get ID from URL
-  public courseId = this.route.snapshot.paramMap.get('id');
-  constructor() {
-    this.selecteCourse = COURSES.find( cource => cource.id === Number(this.courseId));
-  }
 }

@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-courses',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   template: `
     <section class="card">
       <h2 class="section-title">Courses</h2>
@@ -30,7 +30,7 @@ import { Router } from '@angular/router';
             </div>
 
             <div class="button-row">
-              <a class="menu-link" [routerLink]="[course.id]">View details</a>
+              <a class="menu-link" href="#">View details</a>
             </div>
           </article>
         }
