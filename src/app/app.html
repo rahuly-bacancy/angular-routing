@@ -1,0 +1,17 @@
+<div class="app-shell">
+  <main class="page-shell">
+    <section class="hero-card" id="top">
+      <p class="eyebrow">Routing</p>
+    </section>
+    <div>
+      <nav class="home-menu card" aria-label="Section menu">
+        <ul class="menu-list">
+          <li><a class="menu-link" [routerLink]="['/']">Home</a></li>
+          <li><a class="menu-link" [routerLink]="['/about']">About us</a></li>
+          <li><a class="menu-link" [routerLink]="['/courses']">Courses</a></li>
+        </ul>
+      </nav>
+    </div>
+    <router-outlet></router-outlet>
+  </main>
+</div>

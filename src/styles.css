@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  --page-bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef4ff;
+  --text-color: #10233c;
+  --muted-text: #4a5d75;
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --accent: #0ea5e9;
+  --border-color: #d6e1f0;
+  --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.16), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.14), transparent 20%),
+    var(--page-bg);
+}
+
+button,
+a {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card {
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.section-text {
+  margin-top: 0;
+  line-height: 1.65;
+  color: var(--muted-text);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.primary-button,
+.secondary-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 700;
+}
+
+.primary-button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  box-shadow: 0 12px 24px rgba(14, 165, 233, 0.24);
+}
+
+.secondary-button {
+  color: var(--brand-strong);
+  background: var(--surface-soft);
+  border: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.course-button:hover,
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+.grid-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+pre {
+  margin: 0;
+  background: #111;
+  color: #0f0;
+  padding: 10px;
+  overflow-x: auto;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.takeaway-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--muted-text);
+}
+
+.takeaway-list li + li {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-layout.two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
